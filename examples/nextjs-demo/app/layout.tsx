@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Captchacat Next.js Demo',
-  description: 'Demo application for Captchacat React integration',
+  title: 'Byebot Next.js Demo',
+  description: 'Demo application for Byebot React integration',
 };
 
 export default function RootLayout({

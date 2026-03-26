@@ -2,23 +2,23 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-const BASE_URL = "https://challenge.captchacat.com";
+const BASE_URL = "https://challenge.byebot.de";
 
-interface CaptchacatProps {
+interface ByebotProps {
   siteKey: string;
   onVerify?: (token: string) => void;
 }
 
 declare global {
   interface Window {
-    Captchacat?: {
+    Byebot?: {
       render: (container?: HTMLElement) => void;
     };
     [key: string]: any;
   }
 }
 
-export const Captchacat: React.FC<CaptchacatProps> = ({
+export const Byebot: React.FC<ByebotProps> = ({
   siteKey,
   onVerify,
 }) => {
@@ -33,7 +33,7 @@ export const Captchacat: React.FC<CaptchacatProps> = ({
 
   // 1. Initialize unique callback name on mount
   useEffect(() => {
-    setCallbackName(`captchacat_cb_${Math.random().toString(36).substring(7)}`);
+    setCallbackName(`byebot_cb_${Math.random().toString(36).substring(7)}`);
   }, []);
 
   // 2. Main Logic
@@ -48,9 +48,9 @@ export const Captchacat: React.FC<CaptchacatProps> = ({
     const scriptUrl = `${BASE_URL}/ray/widget.js`;
 
     const handleInit = () => {
-      if (window.Captchacat?.render && containerRef.current) {
+      if (window.Byebot?.render && containerRef.current) {
         // Pass the ref so widget.js knows WHICH div to fill
-        window.Captchacat.render(containerRef.current);
+        window.Byebot.render(containerRef.current);
       }
     };
 
@@ -66,7 +66,7 @@ export const Captchacat: React.FC<CaptchacatProps> = ({
       document.body.appendChild(script);
     } else {
       // Script exists, but might still be loading or already loaded
-      if (window.Captchacat) {
+      if (window.Byebot) {
         handleInit();
       } else {
         script.addEventListener("load", handleInit);

@@ -1,6 +1,6 @@
 # Next.js Demo
 
-Example Next.js app using `@captchacat/nextjs`.
+Example Next.js app using `@byebot/nextjs`.
 
 ## Run
 
@@ -16,7 +16,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ```
 app/
-├── page.tsx          # Form with Captchacat component
+├── page.tsx          # Form with Byebot component
 ├── layout.tsx        # Root layout
 └── api/login/
     └── route.ts      # Server-side token validation

@@ -1,9 +1,9 @@
 {
-  "name": "@captchacat/nextjs",
-  "version": "0.1.0",
-  "description": "Next.js integration for Captchacat",
-  "author": "Captchacat",
-  "homepage": "https://captchacat.com",
+  "name": "@byebot/nextjs",
+  "version": "1.0.0",
+  "description": "Next.js integration for Byebot",
+  "author": "Byebot",
+  "homepage": "https://byebot.de",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -42,7 +42,7 @@
   },
   "keywords": [
     "captcha",
-    "captchacat",
+    "byebot",
     "react",
     "nextjs",
     "bot-detection"
@@ -50,6 +50,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Captchacat-Integrations/NextJs"
+    "url": "https://github.com/ByeBot-Integrations/Nextjs"
   }
 }

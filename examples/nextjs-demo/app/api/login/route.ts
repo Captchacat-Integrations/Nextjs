@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { validateCaptchacatToken } from '@captchacat/nextjs/server';
+import { validateByebotToken } from '@byebot/nextjs/server';
 
 export async function POST(request: Request) {
   const formData = await request.formData();
 
   const username = formData.get('username') as string;
-  const token = formData.get('captchacat-token') as string;
+  const token = formData.get('byebot-token') as string;
 
   // Validate captcha token
   if (!token) {
@@ -15,8 +15,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await validateCaptchacatToken({
-    apiKey: '', // Your Captchacat API key here
+  const result = await validateByebotToken({
+    apiKey: '', // Your Byebot API key here
     token,
   });
 

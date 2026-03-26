@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Captchacat } from "@captchacat/nextjs";
+import { Byebot } from "@byebot/nextjs";
 
 export default function DemoPage() {
   const [result, setResult] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export default function DemoPage() {
 
   return (
     <main style={styles.main}>
-      <h1 style={styles.pageTitle}>Captchacat - Next.js Demo</h1>
+      <h1 style={styles.pageTitle}>Byebot - Next.js Demo</h1>
 
       <div style={styles.container}>
         <form onSubmit={handleSubmit} style={styles.form}>
@@ -45,7 +45,7 @@ export default function DemoPage() {
             style={styles.input}
           />
 
-          <Captchacat siteKey="bd1cc81b04564d3f899e" onVerify={handleVerify} />
+          <Byebot siteKey="bd1cc81b04564d3f899e" onVerify={handleVerify} />
 
           <div style={styles.statusRow}>
             <span
