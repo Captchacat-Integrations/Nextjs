@@ -24,6 +24,7 @@ export const Byebot: React.FC<ByebotProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [callbackName, setCallbackName] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
 
   // Sync the callback ref to prevent stale closures
   const onVerifyRef = useRef(onVerify);
@@ -42,6 +43,7 @@ export const Byebot: React.FC<ByebotProps> = ({
 
     // Bridge: Link the global window name to our React ref
     window[callbackName] = (token: string) => {
+      setToken(token);
       onVerifyRef.current?.(token);
     };
 
@@ -77,6 +79,7 @@ export const Byebot: React.FC<ByebotProps> = ({
       // Cleanup
       if (typeof window !== "undefined") {
         delete window[callbackName];
+        setToken(null);
         // Clean up internal iframe to prevent ghosts during Next.js navigation
         if (containerRef.current) {
           containerRef.current.innerHTML = "";
@@ -92,6 +95,8 @@ export const Byebot: React.FC<ByebotProps> = ({
       data-sitekey={siteKey}
       data-token-callback={callbackName || ""}
       style={{ minHeight: "48px" }} // Prevent layout shift
-    />
+    >
+      {token && <input type="hidden" name="byebot-token" value={token} />}
+    </div>
   );
 };
