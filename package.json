@@ -1,6 +1,6 @@
 {
   "name": "@byebot/nextjs",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Next.js integration for Byebot",
   "author": "Byebot",
   "homepage": "https://byebot.de",
